@@ -3,11 +3,11 @@ name: Shellcheck
 on:
   push:
     paths:
-      - "deauther.sh"
+      - "install.sh"
       - ".github/workflows/shellcheck.yml"
   pull_request:
     paths:
-      - "deauther.sh"
+      - "install.sh"
       - ".github/workflows/shellcheck.yml"
 
 jobs:

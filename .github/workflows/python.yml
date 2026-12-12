@@ -1,0 +1,33 @@
+name: Python
+
+on:
+  push:
+    paths:
+      - "deauther.py"
+      - "deauther.ini"
+      - ".github/workflows/python.yml"
+  pull_request:
+    paths:
+      - "deauther.py"
+      - "deauther.ini"
+      - ".github/workflows/python.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.8"
+      - name: Check Python syntax
+        run: python -m py_compile deauther.py
+      - name: Check settings
+        run: python -c 'from deauther import load_config; load_config()'
+      - name: Check command-line help
+        run: python deauther.py --help

@@ -3,43 +3,32 @@ Deauths clients from a target Wi‑Fi AP using aircrack‑ng, with channel track
 
 ## Prerequisites
 - Linux with a monitor‑capable wireless adapter
-- `bash`
-- `iw`, `ip` (iproute2), `awk`, `ps`, `setsid`, `pkill`, `grep`, `stdbuf`
+- Python 3.8 or later. The installer uses Bash.
+- `iw`, `ip` (iproute2), and `stdbuf`
 - aircrack‑ng suite: `airodump-ng`, `aireplay-ng`
 - Root privileges (or equivalent) to enable monitor mode and run aircrack‑ng tools
 
-## Install (run as `deauther` from any directory)
-Pick one of these:
+## Python entry point
 
-### System-wide (recommended)
-```bash
-chmod +x deauther.sh
-sudo install -m 755 deauther.sh /usr/local/bin/deauther
-```
-Alternative system install script (also handy after updates):
-```bash
-chmod +x install.sh
-./install.sh
-```
+`install.sh` copies `deauther.py` to `/usr/local/bin/deauther` and
+`deauther.ini` to `/usr/local/bin/deauther.ini`. Reinstalling keeps an
+existing INI file.
 
-### User-only (no sudo for install)
-```bash
-chmod +x deauther.sh
-mkdir -p ~/.local/bin
-ln -sf "$(pwd)/deauther.sh" ~/.local/bin/deauther
-export PATH="$HOME/.local/bin:$PATH"
-```
-If `deauther` is still not found, add this line to your shell config (`~/.bashrc` or `~/.zshrc`) and restart your shell:
-```bash
-export PATH="$HOME/.local/bin:$PATH"
-```
-Note: running `airodump-ng`/`aireplay-ng` typically still requires `sudo` or elevated privileges, even if the script is installed per-user.
+## Configuration
+
+The script reads [`deauther.ini`](deauther.ini) from the directory
+containing the script. It uses built-in defaults when that file is absent.
+
+Set `SETTINGS_FILE` to select a different INI file. Settings belong in the
+`[deauther]` section. `DEFAULT_IFACES` is a comma-separated list in preference
+order. Numeric environment variables take precedence over their INI values.
 
 ## Uninstall
 ### System-wide
 ```bash
 sudo rm -f /usr/local/bin/deauther
 ```
+Remove `/usr/local/bin/deauther.ini` as well if you no longer need your settings.
 
 ### User-only
 ```bash
